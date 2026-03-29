@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ env | upper }} Environment</title>
+</head>
+<body>
+  <h1>Terraform + Ansible Demo</h1>
+  <p>This web page was provisioned automatically with Ansible.</p>
+
+  <h2>Environment</h2>
+  <p>{{ env }}</p>
+
+  <h2>Host</h2>
+  <p>{{ inventory_hostname }}</p>
+
+  <h2>Ansible host</h2>
+  <p>{{ ansible_host | default('n/a') }}</p>
+
+  <h2>Python interpreter</h2>
+  <p>{{ ansible_python_interpreter }}</p>
+
+  <h2>Client IP</h2>
+  <p id="client-ip">Loading...</p>
+
+  <script>
+    async function getClientIP() {
+      try {
+        const response = await fetch("https://api.ipify.org?format=json");
+        const data = await response.json();
+        document.getElementById("client-ip").textContent = data.ip;
+      } catch (error) {
+        document.getElementById("client-ip").textContent = "Unable to get client IP";
+      }
+    }
+
+    getClientIP();
+  </script>
+</body>
+</html>
